@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -158,10 +158,9 @@
         <h1 id="pageTitle">سياسة الخصوصية</h1>
         <p class="updated" id="lastUpdated">آخر تحديث: 9 ديسمبر 2026</p>
       </div>
-      <button type="button" class="lang-btn" id="toggleLangBtn" onclick="toggleLanguage()">English</button>
+      <button type="button" class="lang-btn" id="toggleLangBtn">English</button>
     </div>
 
-    <!-- النسخة العربية -->
     <section id="content-ar">
       <div class="highlight-box">
         <strong>ملخص الخصوصية:</strong> يعمل التطبيق بنهج محلي بالكامل (<strong>Offline-First</strong>)؛ تبقى مستنداتك وصورك وتوقيعاتك على جهازك ولا يتم رفعها إلى أي خوادم خارجية.
@@ -199,7 +198,6 @@
       </div>
     </section>
 
-    <!-- English Version -->
     <section id="content-en" class="hidden" dir="ltr">
       <div class="highlight-box">
         <strong>Privacy Summary:</strong> The app uses an <strong>offline-first</strong> approach. Your scanned documents, images, and signatures stay on your device and are not uploaded to external servers.
@@ -212,4 +210,76 @@
 
       <h2>2. Permissions Used</h2>
       <ul>
-        <li><strong>
+        <li><strong>Camera:</strong> Used solely to capture document images when scanning inside the app.</li>
+        <li><strong>Storage / Files:</strong> Used only to open PDFs/images you choose and save processed files to your device.</li>
+      </ul>
+
+      <h2>3. Free Uses &amp; One-Time In-App Purchase</h2>
+      <ul>
+        <li>Non-purchasing users receive <strong>4 free uses</strong> of core app features.</li>
+        <li>Once free uses are reached, full lifetime access can be unlocked via a <strong>one-time purchase</strong> priced at <strong>$1.00 USD</strong> (or local store equivalent), with no annual subscription or auto-renewal.</li>
+        <li>Payments and purchase restoration are processed through <strong>Google Play Billing</strong> under Google’s terms. We do not collect or store your payment card details.</li>
+      </ul>
+
+      <h2>4. Data Sharing &amp; Storage</h2>
+      <p>
+        We do not sell, rent, or share your personal data or documents with third parties. Please keep backups of important files on your device or preferred personal storage.
+      </p>
+
+      <div class="contact-box">
+        <h2>5. Contact Us</h2>
+        <p>
+          If you have any questions about this Privacy Policy, contact the developer <strong>Abdullah bin Mohammed Al-Breiki</strong> at:
+          <a href="mailto:albreki009@gmail.com">albreki009@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="footer" id="footerText">
+      Document Scanner &amp; PDF Editor — Privacy Policy
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      let currentLang = "ar";
+      const btnEl = document.getElementById("toggleLangBtn");
+      const htmlEl = document.documentElement;
+      const arSection = document.getElementById("content-ar");
+      const enSection = document.getElementById("content-en");
+      const titleEl = document.getElementById("pageTitle");
+      const updatedEl = document.getElementById("lastUpdated");
+      const footerEl = document.getElementById("footerText");
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        if (lang === "en") {
+          htmlEl.lang = "en";
+          htmlEl.dir = "ltr";
+          arSection.classList.add("hidden");
+          enSection.classList.remove("hidden");
+          titleEl.textContent = "Privacy Policy";
+          updatedEl.textContent = "Last Updated: December 9, 2026";
+          btnEl.textContent = "العربية";
+          footerEl.textContent = "Document Scanner & PDF Editor — Privacy Policy";
+        } else {
+          htmlEl.lang = "ar";
+          htmlEl.dir = "rtl";
+          enSection.classList.add("hidden");
+          arSection.classList.remove("hidden");
+          titleEl.textContent = "سياسة الخصوصية";
+          updatedEl.textContent = "آخر تحديث: 9 ديسمبر 2026";
+          btnEl.textContent = "English";
+          footerEl.textContent = "Document Scanner & PDF Editor — سياسة الخصوصية";
+        }
+      }
+
+      if (btnEl) {
+        btnEl.addEventListener("click", function () {
+          applyLanguage(currentLang === "ar" ? "en" : "ar");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
